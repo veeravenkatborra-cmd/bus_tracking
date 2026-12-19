@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a924a7">
+  <title>Sign in · Wayfinder</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: white; background: linear-gradient(160deg, #b61f8e 0%, #9342c6 48%, #5557ee 100%); }
+    a { color: inherit; }
+    .topbar { width: min(1120px, calc(100% - 40px)); height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 780; letter-spacing: -.3px; }
+    .brand-icon { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.52); border-radius: 12px; }
+    .brand-icon svg { width: 21px; }
+    .back-link { padding: 9px 13px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; text-decoration: none; font-size: 12px; font-weight: 650; transition: background .2s ease; }
+    .back-link:hover { background: rgba(255,255,255,.15); }
+    main { min-height: calc(100vh - 76px); display: grid; place-items: center; padding: 20px; }
+    .login-card { width: min(100%, 370px); text-align: center; padding: 0 8px 26px; }
+    .pin { width: 100px; height: 118px; margin: 0 auto 13px; filter: drop-shadow(0 10px 18px rgba(34, 17, 74, .16)); }
+    .eyebrow { margin: 0 0 7px; color: rgba(255,255,255,.76); text-transform: uppercase; letter-spacing: 1.8px; font-size: 10px; font-weight: 800; }
+    h1 { margin: 0 0 7px; font-size: 29px; letter-spacing: -.8px; }
+    .intro { margin: 0 auto 22px; color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.55; }
+    .field { position: relative; margin: 9px 0; }
+    .field input { width: 100%; height: 44px; padding: 0 17px; border: 1px solid rgba(255,255,255,.24); border-radius: 99px; outline: none; color: white; background: rgba(255,255,255,.28); font-size: 12px; transition: background .2s ease, box-shadow .2s ease; }
+    .field input::placeholder { color: rgba(255,255,255,.85); }
+    .field input:focus { background: rgba(255,255,255,.38); box-shadow: 0 0 0 3px rgba(255,255,255,.22); }
+    .submit { width: 100%; height: 44px; margin-top: 6px; border: 0; border-radius: 99px; background: white; color: #633bba; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+    .submit:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(30,18,73,.18); }
+    .account-prompt { margin: 18px 0 0; color: rgba(255,255,255,.78); font-size: 11px; }
+    .account-prompt a { margin-left: 4px; color: white; font-weight: 800; text-underline-offset: 3px; }
+    .flash-list { width: min(100%, 370px); margin: 0 auto 12px; }
+    .flash { padding: 10px 14px; border: 1px solid rgba(255,255,255,.26); border-radius: 12px; background: rgba(61,23,101,.27); text-align: left; font-size: 12px; }
+    .flash.success { background: rgba(17,105,73,.35); }
+    .security-note { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 28px; color: rgba(255,255,255,.67); font-size: 10px; }
+    .security-note svg { width: 13px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-width: 480px) { .topbar { width: calc(100% - 28px); height: 64px; } main { min-height: calc(100vh - 64px); padding: 12px 20px; } .pin { width: 84px; height: 100px; } }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 18V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V18M5 13h14M8 18v2m8-2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 9h.01M16 9h.01M8 16h.01M16 16h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </span>
+      Wayfinder
+    </a>
+    <a class="back-link" href="{{ url_for('home') }}">← Live buses</a>
+  </header>
+  <main>
+    <section class="login-card" aria-labelledby="login-title">
+      <svg class="pin" viewBox="0 0 100 120" fill="none" aria-hidden="true">
+        <path d="M50 4C24.6 4 5 23.6 5 48.5 5 79 50 116 50 116s45-37 45-67.5C95 23.6 75.4 4 50 4Z" fill="white"/>
+        <rect x="29" y="29" width="42" height="43" rx="8" fill="#8741C5"/>
+        <path d="M35 42h30M35 62h30M39 54h.1M61 54h.1M39 67v4m22-4v4" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M38 35h24" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p class="eyebrow">Your city, in motion</p>
+      <h1 id="login-title">Welcome back</h1>
+      <p class="intro">Sign in to save your favorite stops and set your home location.</p>
+      <div class="flash-list" aria-live="polite">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        {% endwith %}
+      </div>
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field"><label class="sr-only" for="login-email">Email address</label><input id="login-email" type="email" name="email" placeholder="Email address" autocomplete="email" required autofocus></div>
+        <div class="field"><label class="sr-only" for="login-password">Password</label><input id="login-password" type="password" name="password" placeholder="Password" autocomplete="current-password" required></div>
+        <button class="submit" type="submit">Sign in</button>
+      </form>
+      <p class="account-prompt">Don’t have an account?<a href="{{ url_for('register_page') }}">Create one</a></p>
+      <div class="security-note">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13 3.4v4.1c0 3.1-2.1 5.5-5 7-2.9-1.5-5-3.9-5-7V3.4L8 1.5Z" stroke="currentColor" stroke-width="1.4"/><path d="m5.7 7.8 1.5 1.5 3.2-3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Secure sign-in · Your location stays in your control
+      </div>
+    </section>
+  </main>
+</body>
+</html>
